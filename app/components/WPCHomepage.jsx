@@ -265,12 +265,12 @@ const WPCHomepage = () => {
   ];
 
   const ecosystem = [
-    { icon: "Trophy", name: "WPC Series", desc: "The world's largest pickleball tournament series. 80+ events across 15+ countries." },
-    { icon: "Shield", name: "PCL Champions League", desc: "Team-based competition. National pride. The Champions League of pickleball." },
-    { icon: "GraduationCap", name: "WPC Clinics", desc: "Premium training programs with world-class coaches at every skill level." },
-    { icon: "Tv", name: "Pickleball Stream TV", desc: "Live streaming from every WPC event. Never miss a match, wherever you are." },
-    { icon: "LayoutGrid", name: "ExpressCourt", desc: "Portable indoor courts. Bring professional pickleball infrastructure anywhere." },
-    { icon: "BarChart", name: "Global Rankings (GPR)", desc: "Unified ranking system across all WPC events. Track your progress worldwide." },
+    { icon: "Trophy", name: "WPC Series", desc: "The world's largest pickleball tournament series. 80+ events across 15+ countries.", color: C.accent },
+    { icon: "Shield", name: "PCL Champions League", desc: "Team-based competition. National pride. The Champions League of pickleball.", color: C.gold },
+    { icon: "GraduationCap", name: "WPC Clinics", desc: "Premium training programs with world-class coaches at every skill level.", color: "#E87040" },
+    { icon: "Tv", name: "Pickleball Stream TV", desc: "Live streaming from every WPC event. Never miss a match, wherever you are.", color: "#5CA4F0" },
+    { icon: "LayoutGrid", name: "ExpressCourt", desc: "Portable indoor courts. Bring professional pickleball infrastructure anywhere.", color: C.primary },
+    { icon: "BarChart", name: "Global Rankings (GPR)", desc: "Unified ranking system across all WPC events. Track your progress worldwide.", color: "#B088F0" },
   ];
 
   const hallOfFame = [
@@ -353,9 +353,9 @@ const WPCHomepage = () => {
     return <span>{count >= 60000 ? "60K" : count}{suffix}</span>;
   };
 
-  const EcoIcon = ({ name }) => {
+  const EcoIcon = ({ name, color }) => {
     const Comp = Icons[name];
-    return Comp ? <Comp size={32} color={C.primary} /> : null;
+    return Comp ? <Comp size={32} color={color || C.primary} /> : null;
   };
 
   return (
@@ -425,9 +425,10 @@ const WPCHomepage = () => {
         }
         .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; }
         .hero-tagline {
-          font-size: 13px; font-weight: 600; letter-spacing: 6px; text-transform: uppercase;
-          color: ${C.textFaint}; margin-bottom: 20px;
+          font-size: 14px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+          color: ${C.gold}; margin-bottom: 20px;
           animation: fadeInUp 0.8s ease-out 0.1s both;
+          text-shadow: 0 0 30px rgba(212,168,67,0.3);
         }
         .hero-badge {
           display: inline-flex; align-items: center; gap: 8px;
@@ -501,15 +502,18 @@ const WPCHomepage = () => {
         /* ── STATS ── */
         .stats-section {
           padding: 80px 40px;
-          background: linear-gradient(180deg, ${C.bg}, ${C.bgLight}, ${C.bg});
+          background: linear-gradient(180deg, ${C.bg}, rgba(27,142,74,0.03), ${C.bg});
           border-top: 1px solid ${C.borderFaint}; border-bottom: 1px solid ${C.borderFaint};
         }
         .stats-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto; }
         .stat-item { text-align: center; min-width: 110px; }
         .stat-number {
           font-family: 'DM Serif Display', serif; font-size: 48px;
-          color: ${C.primary}; line-height: 1; margin-bottom: 8px;
+          line-height: 1; margin-bottom: 8px;
         }
+        .stat-number.green { color: ${C.accent}; }
+        .stat-number.gold { color: ${C.gold}; }
+        .stat-number.coral { color: #E87040; }
         .stat-label { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: ${C.textFaint}; font-weight: 500; }
 
         /* ── MAP SECTION ── */
@@ -568,9 +572,17 @@ const WPCHomepage = () => {
           gap: 20px; max-width: 1200px; margin: 60px auto 0; padding: 0 20px;
         }
         .dest-card {
-          background: linear-gradient(160deg, rgba(27,142,74,0.06), rgba(27,142,74,0.01));
           border: 1px solid ${C.borderFaint}; border-radius: 14px; padding: 28px 28px 24px;
           cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .dest-card.asia {
+          background: linear-gradient(160deg, rgba(46,204,113,0.06), rgba(46,204,113,0.01));
+        }
+        .dest-card.europe {
+          background: linear-gradient(160deg, rgba(212,168,67,0.06), rgba(212,168,67,0.01));
+        }
+        .dest-card.latam {
+          background: linear-gradient(160deg, rgba(232,112,64,0.06), rgba(232,112,64,0.01));
         }
         .dest-card:hover {
           transform: translateY(-5px); border-color: ${C.border};
@@ -578,16 +590,20 @@ const WPCHomepage = () => {
         }
         .dest-card-accent {
           position: absolute; top: 0; left: 0; right: 0; height: 2px;
-          background: linear-gradient(90deg, ${C.primary}, transparent);
           opacity: 0; transition: opacity 0.4s;
         }
+        .dest-card.asia .dest-card-accent { background: linear-gradient(90deg, ${C.accent}, transparent); }
+        .dest-card.europe .dest-card-accent { background: linear-gradient(90deg, ${C.gold}, transparent); }
+        .dest-card.latam .dest-card-accent { background: linear-gradient(90deg, #E87040, transparent); }
         .dest-card:hover .dest-card-accent { opacity: 1; }
         .dest-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
         .dest-date {
           font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
-          padding: 4px 12px; border-radius: 4px; background: rgba(27,142,74,0.1);
-          color: ${C.primaryLight};
+          padding: 4px 12px; border-radius: 4px;
         }
+        .dest-card.asia .dest-date { background: rgba(46,204,113,0.1); color: ${C.accent}; }
+        .dest-card.europe .dest-date { background: rgba(212,168,67,0.1); color: ${C.gold}; }
+        .dest-card.latam .dest-date { background: rgba(232,112,64,0.1); color: #E87040; }
         .dest-name { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 3px; }
         .dest-country { font-size: 13px; color: ${C.textFaint}; margin-bottom: 10px; }
         .dest-tagline {
@@ -638,74 +654,80 @@ const WPCHomepage = () => {
         }
 
         /* ── TESTIMONIALS ── */
-        .testimonials-section { padding: 100px 40px; border-top: 1px solid ${C.borderFaint}; }
+        .testimonials-section {
+          padding: 100px 40px; border-top: 1px solid ${C.borderFaint};
+          background: linear-gradient(180deg, ${C.bg}, rgba(232,112,64,0.02), ${C.bg});
+        }
         .testimonials-grid {
           display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
           gap: 20px; max-width: 1100px; margin: 0 auto;
         }
         .testimonial-card {
-          background: linear-gradient(160deg, rgba(27,142,74,0.04), rgba(27,142,74,0.01));
+          background: linear-gradient(160deg, rgba(232,112,64,0.04), rgba(232,112,64,0.01));
           border: 1px solid ${C.borderFaint}; border-radius: 14px; padding: 30px; position: relative;
         }
         .testimonial-icon { position: absolute; top: 20px; right: 24px; }
         .testimonial-quote { font-size: 15px; line-height: 1.75; color: rgba(240,244,241,0.65); margin-bottom: 22px; font-style: italic; }
         .testimonial-author { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-        .testimonial-route { font-size: 12px; color: ${C.primary}; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+        .testimonial-route { font-size: 12px; color: #E87040; font-weight: 500; display: flex; align-items: center; gap: 6px; }
 
         /* ── SPONSORS ── */
         .sponsors-section {
           padding: 100px 40px; text-align: center;
-          background: linear-gradient(180deg, ${C.bg}, ${C.bgLight});
+          background: linear-gradient(180deg, ${C.bg}, rgba(212,168,67,0.03));
           border-top: 1px solid ${C.borderFaint};
         }
         .sponsor-cta-box {
           max-width: 800px; margin: 40px auto 0;
-          background: linear-gradient(160deg, rgba(27,142,74,0.08), rgba(27,142,74,0.02));
-          border: 1px solid ${C.border}; border-radius: 20px; padding: 50px;
+          background: linear-gradient(160deg, rgba(212,168,67,0.06), rgba(212,168,67,0.01));
+          border: 1px solid rgba(212,168,67,0.15); border-radius: 20px; padding: 50px;
         }
         .sponsor-stats { display: flex; justify-content: center; gap: 50px; margin-bottom: 30px; flex-wrap: wrap; }
         .sponsor-stat { text-align: center; }
-        .sponsor-stat-num { font-family: 'DM Serif Display', serif; font-size: 34px; color: ${C.primary}; }
+        .sponsor-stat-num { font-family: 'DM Serif Display', serif; font-size: 34px; color: ${C.gold}; }
         .sponsor-stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: ${C.textFaint}; }
 
         /* ── HALL OF FAME ── */
-        .hof-section { padding: 100px 40px; border-top: 1px solid ${C.borderFaint}; }
+        .hof-section {
+          padding: 100px 40px; border-top: 1px solid ${C.borderFaint};
+          background: linear-gradient(180deg, ${C.bg}, rgba(212,168,67,0.02), ${C.bg});
+        }
         .hof-grid {
           display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
           gap: 16px; max-width: 1100px; margin: 0 auto;
         }
         .hof-card {
-          background: linear-gradient(160deg, rgba(27,142,74,0.05), rgba(27,142,74,0.01));
+          background: linear-gradient(160deg, rgba(212,168,67,0.04), rgba(212,168,67,0.01));
           border: 1px solid ${C.borderFaint}; border-radius: 12px; padding: 24px 16px;
           text-align: center; transition: all 0.4s; position: relative; overflow: hidden;
         }
         .hof-card:hover {
-          border-color: ${C.border}; transform: translateY(-4px);
+          border-color: rgba(212,168,67,0.2); transform: translateY(-4px);
           box-shadow: 0 16px 48px rgba(0,0,0,0.3);
         }
         .hof-avatar {
           width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
-          background: linear-gradient(145deg, rgba(27,142,74,0.15), rgba(27,142,74,0.05));
-          border: 2px solid ${C.border};
+          background: linear-gradient(145deg, rgba(212,168,67,0.15), rgba(212,168,67,0.05));
+          border: 2px solid rgba(212,168,67,0.2);
           display: flex; align-items: center; justify-content: center;
-          font-family: 'DM Serif Display', serif; font-size: 22px; color: ${C.primary};
+          font-family: 'DM Serif Display', serif; font-size: 22px; color: ${C.gold};
           transition: all 0.4s; position: relative; overflow: hidden;
         }
         .hof-card:hover .hof-avatar {
-          border-color: ${C.primaryLight};
-          box-shadow: 0 0 20px rgba(27,142,74,0.25);
+          border-color: ${C.gold};
+          box-shadow: 0 0 20px rgba(212,168,67,0.25);
         }
         .hof-avatar-placeholder {
           width: 100%; height: 100%; border-radius: 50%;
-          background: linear-gradient(145deg, rgba(27,142,74,0.2), rgba(20,107,56,0.1));
+          background: linear-gradient(145deg, rgba(212,168,67,0.2), rgba(212,168,67,0.1));
           display: flex; align-items: center; justify-content: center;
-          font-family: 'DM Serif Display', serif; font-size: 22px; color: ${C.primary};
+          font-family: 'DM Serif Display', serif; font-size: 22px; color: ${C.gold};
         }
         .hof-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; line-height: 1.3; }
         .hof-country { font-size: 11px; color: ${C.textFaint}; letter-spacing: 1px; margin-bottom: 6px; }
         .hof-title {
           font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-          color: ${C.primary}; background: rgba(27,142,74,0.08); padding: 3px 8px;
+          color: ${C.gold}; background: rgba(212,168,67,0.08); padding: 3px 8px;
           border-radius: 4px; display: inline-block;
         }
         .hof-note {
@@ -797,7 +819,10 @@ const WPCHomepage = () => {
         }
 
         /* ── ECOSYSTEM ── */
-        .ecosystem-section { padding: 100px 40px; border-top: 1px solid ${C.borderFaint}; }
+        .ecosystem-section {
+          padding: 100px 40px; border-top: 1px solid ${C.borderFaint};
+          background: linear-gradient(180deg, ${C.bg}, rgba(27,142,74,0.02), ${C.bg});
+        }
         .eco-grid {
           display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
           gap: 20px; max-width: 1100px; margin: 40px auto 0;
@@ -892,23 +917,23 @@ const WPCHomepage = () => {
           ))}
         </div>
         <div className="hero-content">
-          <div className="hero-tagline">Where Legends Rise</div>
+          <div className="hero-tagline">World Pickleball Championship Series</div>
           <div className="hero-badge">
             <span className="badge-dot" />
             Destination Pickleball
           </div>
           <h1 className="hero-title">Play the <span className="accent">World</span></h1>
           <p className="hero-subtitle">
-            The world's largest pickleball tournament series. Extraordinary venues. 
-            Unforgettable destinations. One global family.
+            The world's largest pickleball tournament series. 32 events across Asia, Europe 
+            &amp; Latin America. Extraordinary venues. One global family.
           </p>
           <div className="hero-buttons">
-            <button className="btn-primary">
+            <button className="btn-primary" onClick={() => document.getElementById('destinations')?.scrollIntoView({behavior:'smooth'})}>
               <Icons.Globe size={16} color="white" /> Explore Destinations
             </button>
-            <button className="btn-secondary">
-              <Icons.Play size={16} color={C.text} /> Watch Live
-            </button>
+            <a href="https://pickleball.global" target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ textDecoration: "none" }}>
+              <Icons.Play size={16} color={C.text} /> Register to Play
+            </a>
           </div>
         </div>
         <div className="scroll-indicator">
@@ -920,21 +945,23 @@ const WPCHomepage = () => {
       {/* Stats */}
       <section className="stats-section" ref={statsRef}>
         <div className="stats-grid">
-          {stats.map((stat, i) => (
+          {stats.map((stat, i) => {
+            const colors = ["green", "gold", "green", "coral", "gold"];
+            return (
             <div className="stat-item" key={i}>
-              <div className="stat-number">
+              <div className={`stat-number ${colors[i]}`}>
                 {stat.display ? (statsVisible ? stat.display : "0") : <Counter target={stat.number} visible={statsVisible} />}
               </div>
               <div className="stat-label">{stat.label}</div>
             </div>
-          ))}
+          )})}
         </div>
       </section>
 
       {/* Destinations */}
       <section className="map-section" id="destinations">
         <div className="section-header">
-          <div className="section-label">Destination Pickleball</div>
+          <div className="section-label" style={{ color: C.accent }}>Destination Pickleball</div>
           <h2 className="section-title">Your Next Court Awaits</h2>
           <p className="section-subtitle">
             From Bali's tropical shores to Málaga's Mediterranean sun — every WPC event is an adventure.
@@ -1028,7 +1055,7 @@ const WPCHomepage = () => {
 
         <div className="destinations-grid">
           {destinations.map((dest) => (
-            <div key={dest.id} className="dest-card">
+            <div key={dest.id} className={`dest-card ${dest.region}`}>
               <div className="dest-card-accent" />
               <div className="dest-card-header">
                 <span className={`cal-region ${dest.region}`} style={{ fontSize: 10, padding: "3px 10px" }}>{dest.region}</span>
@@ -1058,40 +1085,126 @@ const WPCHomepage = () => {
         </div>
       </section>
 
-      {/* Founder */}
-      <section className="founder-section" id="community">
-        <div className="founder-container">
-          <div className="founder-visual" style={{ padding: 0, overflow: "hidden" }}>
-            <img src="/jan-papi.jpg" alt="Jan Papi David — Founder of WPC Series"
-              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
-            <div style={{
-              position: "absolute", bottom: 0, left: 0, right: 0, padding: "40px 24px 20px",
-              background: "linear-gradient(to top, rgba(8,12,10,0.9), transparent)",
-            }}>
-              <div className="founder-label">Founder & Visionary</div>
-              <div className="founder-name-visual" style={{ color: C.text }}>Jan "Papi" David</div>
+      {/* The WPC Team — Global Leadership */}
+      <section id="community" style={{
+        padding: "100px 40px",
+        background: `linear-gradient(180deg, ${C.bg}, ${C.bgLight}, ${C.bg})`,
+      }}>
+        <div className="section-header">
+          <div className="section-label">The People Behind WPC</div>
+          <h2 className="section-title">Global Team, Local Expertise</h2>
+          <p className="section-subtitle">
+            One vision, three continents. The WPC Series is powered by passionate leaders who know their regions inside out.
+          </p>
+        </div>
+
+        <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
+          
+          {/* Jan Papi — Founder & Asia */}
+          <div style={{
+            background: "linear-gradient(160deg, rgba(27,142,74,0.06), rgba(27,142,74,0.01))",
+            border: `1px solid ${C.border}`, borderRadius: 16, overflow: "hidden",
+            position: "relative",
+          }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${C.primary}, ${C.accent})` }} />
+            <div style={{ height: 280, overflow: "hidden", position: "relative" }}>
+              <img src="/jan-papi.jpg" alt="Jan Papi David" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
+              <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "50%", background: "linear-gradient(to top, rgba(8,12,10,0.95), transparent)" }} />
+            </div>
+            <div style={{ padding: "20px 24px 24px" }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: C.accent, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: C.accent }} />
+                Founder & Global + Asia
+              </div>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 24, marginBottom: 6 }}>Jan "Papi" David</div>
+              <div style={{ position: "relative", paddingLeft: 12, borderLeft: `2px solid ${C.primary}` }}>
+                <p style={{ fontSize: 14, color: C.textMuted, lineHeight: 1.65, fontStyle: "italic" }}>
+                  "I wanted to build a world where pickleball takes you places you've never been — and introduces you to people who become family."
+                </p>
+              </div>
+              <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(46,204,113,0.1)", color: C.accent, fontWeight: 600, letterSpacing: 1 }}>16 ASIA EVENTS</span>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(27,142,74,0.1)", color: C.primary, fontWeight: 600, letterSpacing: 1 }}>SINCE 2019</span>
+              </div>
             </div>
           </div>
-          <div className="founder-content">
-            <div className="section-label" style={{ textAlign: "left" }}>The Man Behind WPC</div>
-            <h2 className="section-title" style={{ textAlign: "left", marginBottom: 24 }}>Meet Jan Papi</h2>
-            <div style={{ position: "relative" }}>
-              <div style={{ position: "absolute", top: -8, left: -4 }}>
-                <Icons.Quote size={40} color={C.primary} />
+
+          {/* Sergio — Europe */}
+          <div style={{
+            background: "linear-gradient(160deg, rgba(212,168,67,0.06), rgba(212,168,67,0.01))",
+            border: `1px solid rgba(212,168,67,0.15)`, borderRadius: 16, overflow: "hidden",
+            position: "relative",
+          }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg, ${C.gold}, #E8B84D)` }} />
+            <div style={{
+              height: 280, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center",
+              background: "linear-gradient(160deg, rgba(212,168,67,0.1), rgba(212,168,67,0.03))",
+            }}>
+              <div style={{
+                width: 120, height: 120, borderRadius: "50%",
+                background: "linear-gradient(145deg, rgba(212,168,67,0.2), rgba(212,168,67,0.08))",
+                border: `2px solid rgba(212,168,67,0.3)`,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontFamily: "'DM Serif Display', serif", fontSize: 42, color: C.gold,
+              }}>
+                SR
               </div>
-              <blockquote className="founder-quote" style={{ paddingLeft: 12 }}>
-                I didn't want to build just another tournament series. I wanted to build a world
-                where pickleball takes you places you've never been — and introduces you to people
-                who become family.
-              </blockquote>
             </div>
-            <p className="founder-bio">
-              Since founding the WPC Series in 2019, Jan David — known to the global pickleball
-              community as "Jan Papi" — has grown it into the world's largest tournament series
-              spanning 4 continents. His vision: make every WPC event an unforgettable destination
-              experience where competition meets culture, and strangers become lifelong friends.
-            </p>
-            <div className="founder-signature">— Jan Papi</div>
+            <div style={{ padding: "20px 24px 24px" }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: C.gold, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: C.gold }} />
+                European Manager
+              </div>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 24, marginBottom: 6 }}>Sergio Ruiz Caro</div>
+              <div style={{ position: "relative", paddingLeft: 12, borderLeft: `2px solid ${C.gold}` }}>
+                <p style={{ fontSize: 14, color: C.textMuted, lineHeight: 1.65, fontStyle: "italic" }}>
+                  "Europe is ready for world-class pickleball. From Málaga to Milan, we're bringing the WPC experience to the continent's most exciting destinations."
+                </p>
+              </div>
+              <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(212,168,67,0.1)", color: C.gold, fontWeight: 600, letterSpacing: 1 }}>16 EUROPE EVENTS</span>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(212,168,67,0.08)", color: C.gold, fontWeight: 600, letterSpacing: 1 }}>10+ COUNTRIES</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Jonathan — Latin America */}
+          <div style={{
+            background: "linear-gradient(160deg, rgba(232,112,64,0.06), rgba(232,112,64,0.01))",
+            border: `1px solid rgba(232,112,64,0.15)`, borderRadius: 16, overflow: "hidden",
+            position: "relative",
+          }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "linear-gradient(90deg, #E87040, #F09060)" }} />
+            <div style={{
+              height: 280, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center",
+              background: "linear-gradient(160deg, rgba(232,112,64,0.1), rgba(232,112,64,0.03))",
+            }}>
+              <div style={{
+                width: 120, height: 120, borderRadius: "50%",
+                background: "linear-gradient(145deg, rgba(232,112,64,0.2), rgba(232,112,64,0.08))",
+                border: "2px solid rgba(232,112,64,0.3)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontFamily: "'DM Serif Display', serif", fontSize: 42, color: "#E87040",
+              }}>
+                J
+              </div>
+            </div>
+            <div style={{ padding: "20px 24px 24px" }}>
+              <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#E87040", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#E87040" }} />
+                Latin America Manager
+              </div>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 24, marginBottom: 6 }}>Jonathan</div>
+              <div style={{ position: "relative", paddingLeft: 12, borderLeft: "2px solid #E87040" }}>
+                <p style={{ fontSize: 14, color: C.textMuted, lineHeight: 1.65, fontStyle: "italic" }}>
+                  "Latin America is the next frontier for competitive pickleball. The passion, the energy, the destinations — it's going to be incredible."
+                </p>
+              </div>
+              <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(232,112,64,0.1)", color: "#E87040", fontWeight: 600, letterSpacing: 1 }}>COMING 2027</span>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(232,112,64,0.08)", color: "#E87040", fontWeight: 600, letterSpacing: 1 }}>EXPANSION</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1099,7 +1212,7 @@ const WPCHomepage = () => {
       {/* Testimonials */}
       <section className="testimonials-section">
         <div className="section-header">
-          <div className="section-label">The WPC Family</div>
+          <div className="section-label" style={{ color: "#E87040" }}>The WPC Family</div>
           <h2 className="section-title">Stories From the Court</h2>
           <p className="section-subtitle">Real players. Real journeys. Real friendships.</p>
         </div>
@@ -1120,8 +1233,8 @@ const WPCHomepage = () => {
       {/* Hall of Fame */}
       <section className="hof-section" id="hall-of-fame">
         <div className="section-header">
-          <div className="section-label" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-            <Icons.Crown size={16} color={C.primary} /> Hall of Fame
+          <div className="section-label" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, color: C.gold }}>
+            <Icons.Crown size={16} color={C.gold} /> Hall of Fame
           </div>
           <h2 className="section-title">They Played WPC</h2>
           <p className="section-subtitle">
@@ -1149,11 +1262,11 @@ const WPCHomepage = () => {
       <section className="calendar-section" id="calendar">
         <div className="section-header">
           <div className="section-label" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-            <Icons.Calendar size={16} color={C.primary} /> 2026 Season
+            <Icons.Calendar size={16} color={C.accent} /> 2026 Season
           </div>
           <h2 className="section-title">Event Calendar</h2>
           <p className="section-subtitle">
-            32 events across 2 continents — plan your year around the WPC circuit.
+            32 events across <span style={{ color: C.accent, fontWeight: 500 }}>Asia</span> &amp; <span style={{ color: C.gold, fontWeight: 500 }}>Europe</span> — plan your year around the WPC circuit.
           </p>
         </div>
         <div className="calendar-list">
@@ -1219,7 +1332,7 @@ const WPCHomepage = () => {
       {/* Partners — Travel & Hospitality Focus */}
       <section className="sponsors-section" id="partners">
         <div className="section-header">
-          <div className="section-label">Global Partnerships</div>
+          <div className="section-label" style={{ color: C.gold }}>Global Partnerships</div>
           <h2 className="section-title">A Community That Travels</h2>
           <p className="section-subtitle">
             60,000+ players crossing continents, booking flights, filling hotels — 32 events, 20+ countries, every year.
@@ -1337,8 +1450,10 @@ const WPCHomepage = () => {
         </div>
         <div className="eco-grid">
           {ecosystem.map((item, i) => (
-            <div className="eco-card" key={i}>
-              <div className="eco-icon-wrap"><EcoIcon name={item.icon} /></div>
+            <div className="eco-card" key={i} style={{ borderTop: `2px solid ${item.color}22` }}>
+              <div className="eco-icon-wrap" style={{ background: `${item.color}14`, borderColor: `${item.color}20` }}>
+                <EcoIcon name={item.icon} color={item.color} />
+              </div>
               <div className="eco-name">{item.name}</div>
               <div className="eco-desc">{item.desc}</div>
             </div>
@@ -1354,7 +1469,10 @@ const WPCHomepage = () => {
               <span className="wpc" style={{ color: C.primary }}>WPC</span>
               <span className="series">SERIES</span>
             </div>
-            <p className="footer-tagline">Destination Pickleball — Play the World.<br />Where Legends Rise.</p>
+            <p className="footer-tagline">
+              <span style={{ color: C.gold, fontWeight: 600, letterSpacing: 1 }}>World Pickleball Championship Series</span><br />
+              Destination Pickleball — Play the World.
+            </p>
           </div>
           <div className="footer-links-group">
             <h4>Destinations</h4>
