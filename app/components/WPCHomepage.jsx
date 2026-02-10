@@ -892,11 +892,11 @@ const WPCHomepage = () => {
         <div className="nav-links">
           <a href="#destinations">Destinations</a>
           <a href="#calendar">Calendar</a>
+          <a href="/rankings" style={{ color: C.gold }}>Rankings</a>
           <a href="#hall-of-fame">Hall of Fame</a>
-          <a href="#play">Play</a>
           <a href="#community">Community</a>
-          <a href="#partners">Partners</a>
-          <a href="#" className="nav-cta">Join the Adventure</a>
+          <a href="/partners">Partners</a>
+          <a href="https://pickleball.global" target="_blank" rel="noopener noreferrer" className="nav-cta">Register to Play</a>
         </div>
       </nav>
 
