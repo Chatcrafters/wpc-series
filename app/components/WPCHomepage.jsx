@@ -254,7 +254,7 @@ const WPCHomepage = () => {
     { number: "80+", label: "Tournaments" },
     { number: "15+", label: "Countries" },
     { number: "60000+", label: "Players", display: "60K+" },
-    { number: "4", label: "Continents" },
+    { number: "5", label: "Continents" },
     { number: "6", label: "Years" },
   ];
 
@@ -925,7 +925,7 @@ const WPCHomepage = () => {
           <h1 className="hero-title">Play the <span className="accent">World</span></h1>
           <p className="hero-subtitle">
             The world's largest pickleball tournament series. 32 events across Asia, Europe 
-            &amp; Latin America. Extraordinary venues. One global family.
+            &amp; Latin America. 5 continents. One global family.
           </p>
           <div className="hero-buttons">
             <button className="btn-primary" onClick={() => document.getElementById('destinations')?.scrollIntoView({behavior:'smooth'})}>
@@ -1114,7 +1114,7 @@ const WPCHomepage = () => {
             <div style={{ padding: "20px 24px 24px" }}>
               <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: C.accent, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: C.accent }} />
-                Founder & Global + Asia
+                Founder & Pioneer
               </div>
               <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 24, marginBottom: 6 }}>Jan "Papi" David</div>
               <div style={{ position: "relative", paddingLeft: 12, borderLeft: `2px solid ${C.primary}` }}>
@@ -1122,8 +1122,13 @@ const WPCHomepage = () => {
                   "I wanted to build a world where pickleball takes you places you've never been — and introduces you to people who become family."
                 </p>
               </div>
+              <p style={{ fontSize: 13, color: C.textMuted, lineHeight: 1.6, marginTop: 12 }}>
+                The man who organized the <span style={{ color: C.gold, fontWeight: 600 }}>first-ever $100,000 prize money</span> pickleball 
+                tournament in the USA — then built the world's largest series across <span style={{ color: C.accent, fontWeight: 600 }}>5 continents</span>.
+              </p>
               <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(46,204,113,0.1)", color: C.accent, fontWeight: 600, letterSpacing: 1 }}>16 ASIA EVENTS</span>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(212,168,67,0.12)", color: C.gold, fontWeight: 600, letterSpacing: 1 }}>FIRST $100K TOURNAMENT</span>
+                <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(46,204,113,0.1)", color: C.accent, fontWeight: 600, letterSpacing: 1 }}>5 CONTINENTS</span>
                 <span style={{ fontSize: 10, padding: "3px 10px", borderRadius: 4, background: "rgba(27,142,74,0.1)", color: C.primary, fontWeight: 600, letterSpacing: 1 }}>SINCE 2019</span>
               </div>
             </div>
